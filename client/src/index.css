@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #faf7f2;
+    color: #1a1715;
+    overflow-x: hidden;
+  }
+
+  body {
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: 'Cormorant Garamond', Georgia, Cambria, serif;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #a68652;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .container-editorial {
+    @apply mx-auto w-full max-w-[1360px] px-4 sm:px-6 lg:px-10;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 bg-charcoal px-6 py-3 text-xs font-medium uppercase tracking-wideui text-ivory transition-colors duration-200 hover:bg-burgundy disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-burgundy {
+    @apply inline-flex items-center justify-center gap-2 bg-burgundy px-6 py-3 text-xs font-medium uppercase tracking-wideui text-ivory transition-colors duration-200 hover:bg-burgundy-dark disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border border-charcoal bg-transparent px-6 py-3 text-xs font-medium uppercase tracking-wideui text-charcoal transition-colors duration-200 hover:bg-charcoal hover:text-ivory disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium uppercase tracking-wideui text-charcoal transition-colors hover:text-burgundy disabled:opacity-50;
+  }
+
+  .input-editorial {
+    @apply w-full border border-sand bg-white px-4 py-2.5 text-sm text-charcoal placeholder:text-stone/70 transition-colors focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne disabled:bg-cream disabled:text-stone;
+  }
+
+  .label-editorial {
+    @apply mb-1.5 block text-[11px] font-medium uppercase tracking-wideui text-stone;
+  }
+
+  .card-editorial {
+    @apply border border-sand bg-white;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Shimmer skeleton */
+.skeleton {
+  background: linear-gradient(90deg, #f3ede2 25%, #ebe2d3 50%, #f3ede2 75%);
+  background-size: 200% 100%;
+  animation: cf-shimmer 1.5s infinite linear;
+}
+
+@keyframes cf-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton {
+    animation: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
